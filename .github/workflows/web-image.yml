@@ -1,6 +1,6 @@
 name: Website image
 
-# Builds the website's Docker image on Blacksmith and pushes it to GHCR.
+# Builds the website's Docker image on GitHub-hosted runners and pushes it to GHCR.
 # Pull requests build the image without pushing it. Types and tests must pass first, so a failure never deploys.
 on:
   push:
@@ -31,7 +31,7 @@ permissions:
 
 jobs:
   check:
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: web
@@ -50,7 +50,7 @@ jobs:
 
   build:
     needs: check
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
 
@@ -78,19 +78,19 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Set up Blacksmith Docker builder
-        uses: useblacksmith/setup-docker-builder@v2
-        with:
-          cache-key: tifinaghbench/web-image
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
 
       - name: Build and push
-        uses: useblacksmith/build-push-action@v2
+        uses: docker/build-push-action@v7
         with:
           context: .
           file: web/Dockerfile
           push: ${{ github.event_name != 'pull_request' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha,scope=web-image
+          cache-to: type=gha,scope=web-image,mode=max,ignore-error=true
 
       - name: Redeploy on Coolify
         if: github.event_name != 'pull_request'
