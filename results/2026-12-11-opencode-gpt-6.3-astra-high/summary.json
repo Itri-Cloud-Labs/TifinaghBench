@@ -1,0 +1,174 @@
+{
+	"tifinaghbench": 0.3332894366213781,
+	"script_score": 0.9733333333333333,
+	"tifinaghbench_strict": 0.32305514192796586,
+	"script_score_strict": 0.82,
+	"overall": {
+		"score": 0.5471046770601337,
+		"correct": 4750,
+		"partial": 326,
+		"wrong": 3904,
+		"errors": 0,
+		"n": 8980,
+		"scored": 8980,
+		"mean_cer": 0.3329991339217574
+	},
+	"by_task": {
+		"tif-to-en": {
+			"score": 0.47224080267558527,
+			"correct": 1249,
+			"partial": 326,
+			"wrong": 1415,
+			"errors": 0,
+			"n": 2990,
+			"scored": 2990
+		},
+		"en-to-tif": {
+			"score": 0.194314381270903,
+			"correct": 581,
+			"partial": 0,
+			"wrong": 2409,
+			"errors": 0,
+			"n": 2990,
+			"scored": 2990,
+			"mean_cer": 0.6239872700944065
+		},
+		"transliterate": {
+			"score": 0.9733333333333334,
+			"correct": 2920,
+			"partial": 0,
+			"wrong": 80,
+			"errors": 0,
+			"n": 3000,
+			"scored": 3000,
+			"mean_cer": 0.04298095820301708
+		}
+	},
+	"by_dialect": {
+		"ircam": {
+			"score": 0.49466666666666664,
+			"correct": 1429,
+			"partial": 110,
+			"wrong": 1461,
+			"errors": 0,
+			"n": 3000,
+			"scored": 3000,
+			"mean_cer": 0.3243275793650793
+		},
+		"tarifit": {
+			"score": 0.5008372404554589,
+			"correct": 1445,
+			"partial": 101,
+			"wrong": 1440,
+			"errors": 0,
+			"n": 2986,
+			"scored": 2986,
+			"mean_cer": 0.42660212689690863
+		},
+		"kabyle": {
+			"score": 0.6457915831663327,
+			"correct": 1876,
+			"partial": 115,
+			"wrong": 1003,
+			"errors": 0,
+			"n": 2994,
+			"scored": 2994,
+			"mean_cer": 0.24826820959220303
+		}
+	},
+	"by_dialect_and_task": {
+		"ircam": {
+			"tif-to-en": {
+				"score": 0.335,
+				"correct": 280,
+				"partial": 110,
+				"wrong": 610,
+				"errors": 0,
+				"n": 1000,
+				"scored": 1000
+			},
+			"en-to-tif": {
+				"score": 0.153,
+				"correct": 153,
+				"partial": 0,
+				"wrong": 847,
+				"errors": 0,
+				"n": 1000,
+				"scored": 1000,
+				"mean_cer": 0.6480107142857141
+			},
+			"transliterate": {
+				"score": 0.996,
+				"correct": 996,
+				"partial": 0,
+				"wrong": 4,
+				"errors": 0,
+				"n": 1000,
+				"scored": 1000,
+				"mean_cer": 0.0006444444444444443
+			}
+		},
+		"tarifit": {
+			"tif-to-en": {
+				"score": 0.44561933534743203,
+				"correct": 392,
+				"partial": 101,
+				"wrong": 500,
+				"errors": 0,
+				"n": 993,
+				"scored": 993
+			},
+			"en-to-tif": {
+				"score": 0.10473313192346426,
+				"correct": 104,
+				"partial": 0,
+				"wrong": 889,
+				"errors": 0,
+				"n": 993,
+				"scored": 993,
+				"mean_cer": 0.734020515402691
+			},
+			"transliterate": {
+				"score": 0.949,
+				"correct": 949,
+				"partial": 0,
+				"wrong": 51,
+				"errors": 0,
+				"n": 1000,
+				"scored": 1000,
+				"mean_cer": 0.12133566711066728
+			}
+		},
+		"kabyle": {
+			"tif-to-en": {
+				"score": 0.6364092276830492,
+				"correct": 577,
+				"partial": 115,
+				"wrong": 305,
+				"errors": 0,
+				"n": 997,
+				"scored": 997
+			},
+			"en-to-tif": {
+				"score": 0.324974924774323,
+				"correct": 324,
+				"partial": 0,
+				"wrong": 673,
+				"errors": 0,
+				"n": 997,
+				"scored": 997,
+				"mean_cer": 0.49029975075395166
+			},
+			"transliterate": {
+				"score": 0.975,
+				"correct": 975,
+				"partial": 0,
+				"wrong": 25,
+				"errors": 0,
+				"n": 1000,
+				"scored": 1000,
+				"mean_cer": 0.006962763053939524
+			}
+		}
+	}
+}
