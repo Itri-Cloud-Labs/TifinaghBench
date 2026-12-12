@@ -43,7 +43,6 @@ export function Race({runs, steps}: {runs: Run[]; steps: RaceStep[]}) {
 
 	const step = steps[index];
 	if (!step) return null;
-	const finalOrder = steps.at(-1)!.order;
 	const bySlug = new Map(runs.map(run => [run.slug, run]));
 	const arrival = bySlug.get(step.slug);
 	const atEnd = index === steps.length - 1;
@@ -87,7 +86,7 @@ export function Race({runs, steps}: {runs: Run[]; steps: RaceStep[]}) {
 				</p>
 			</div>
 
-			<p className="mb-3 min-h-[2lh] text-sm text-ink-2 sm:min-h-6" aria-live="off">
+			<p className="mb-3 min-h-6 text-sm text-ink-2" aria-live="off">
 				{arrival && t.findings.race.joined(arrival.name, step.rank[step.slug]!, step.tied[step.slug]!)}
 			</p>
 
@@ -96,9 +95,9 @@ export function Race({runs, steps}: {runs: Run[]; steps: RaceStep[]}) {
 					<li key={slug}>{`${step.rank[slug]}${step.tied[slug] ? ` (${t.home.tied})` : ''}. ${bySlug.get(slug)?.name ?? slug}: ${f.score(bySlug.get(slug)?.score?.value)}`}</li>
 				))}
 			</ol>
-			{/* Reserve the full board so arrivals move rows without shifting the findings below. */}
-			<ol aria-hidden="true" className="relative border-t border-rule" style={{height: finalOrder.length * rowHeight}}>
-				{finalOrder.map(slug => {
+			{/* The visible rows stay in final order in the DOM so their moves animate; the list above carries the current order. */}
+			<ol aria-hidden="true" className="relative border-t border-rule transition-[height] duration-700 ease-out" style={{height: step.order.length * rowHeight}}>
+				{steps.at(-1)!.order.map(slug => {
 					const run = bySlug.get(slug);
 					const position = step.order.indexOf(slug);
 					if (!run) return null;
