@@ -19,6 +19,7 @@ const labColors: Record<Lab, string> = {
 	'Moonshot AI': '#047AFE',
 	'Mistral AI': '#f32e02',
 	Tencent: '#5CB9FF',
+	Meta: '#0668E1',
 	Unknown: 'var(--ink-3)',
 };
 
