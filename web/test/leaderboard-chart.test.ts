@@ -20,6 +20,7 @@ it('uses the Artificial Analysis palette with white OpenAI bars in dark mode', (
 		'Moonshot AI': '#047afe',
 		'Mistral AI': '#f32e02',
 		Tencent: '#5cb9ff',
+		Meta: '#0668e1',
 	};
 	for (const run of rankedRuns()) {
 		const chart = renderToStaticMarkup(createElement(LeaderboardChart, {runs: [run]}));
