@@ -20,6 +20,7 @@ const labColors: Record<Lab, string> = {
 	'Mistral AI': '#f32e02',
 	Tencent: '#5CB9FF',
 	Meta: '#0668E1',
+	'Thinking Machines': '#8b5cf6',
 	Unknown: 'var(--ink-3)',
 };
 

@@ -1,5 +1,5 @@
 // Display metadata the result exports don't carry. Add an entry when a new model's results land.
-export type Lab = 'OpenAI' | 'Anthropic' | 'Google' | 'DeepSeek' | 'Zhipu AI' | 'MiniMax' | 'Moonshot AI' | 'Mistral AI' | 'Tencent' | 'Meta' | 'Unknown';
+export type Lab = 'OpenAI' | 'Anthropic' | 'Google' | 'DeepSeek' | 'Zhipu AI' | 'MiniMax' | 'Moonshot AI' | 'Mistral AI' | 'Tencent' | 'Meta' | 'Thinking Machines' | 'Unknown';
 
 export type ModelInfo = {name: string; lab: Lab};
 
@@ -23,6 +23,7 @@ export const models: Record<string, ModelInfo> = {
 	'openrouter/mistralai/mistral-large-4-0': {name: 'Mistral Large 4', lab: 'Mistral AI'},
 	'openrouter/tencent/hy4-flash': {name: 'Hy4 Flash', lab: 'Tencent'},
 	'openrouter/meta/muse-ember-1.1:free': {name: 'Muse Ember 1.1', lab: 'Meta'},
+	'openrouter/thinkingmachines/inkling-2-mini': {name: 'Inkling 2 Mini', lab: 'Thinking Machines'},
 };
 
 export function modelInfo(id: string): ModelInfo {

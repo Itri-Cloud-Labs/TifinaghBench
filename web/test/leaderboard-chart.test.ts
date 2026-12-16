@@ -21,6 +21,7 @@ it('uses the Artificial Analysis palette with white OpenAI bars in dark mode', (
 		'Mistral AI': '#f32e02',
 		Tencent: '#5cb9ff',
 		Meta: '#0668e1',
+		'Thinking Machines': '#8b5cf6',
 	};
 	for (const run of rankedRuns()) {
 		const chart = renderToStaticMarkup(createElement(LeaderboardChart, {runs: [run]}));
